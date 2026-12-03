@@ -1,0 +1,66 @@
+{
+    "cik": "0001318605",
+    "issuer": "Tesla, Inc.",
+    "tickers": [
+        "TSLA"
+    ],
+    "form": "10-K",
+    "filing_date": "2019-02-19",
+    "report_date": "2018-12-31",
+    "accession": "0001564590-19-003165",
+    "primary_document": "tsla-10k_20181231.htm",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000156459019003165/tsla-10k_20181231.htm",
+    "sha256": "92630356240bf2b1c2f3306097b0dd028b853a191d28db4a022799efadb26be4",
+    "bytes": 7237255,
+    "statements": {
+        "is": {
+            "source_html_file": "R4.htm",
+            "short_name": "Consolidated Statements of Operations",
+            "local_file": "0001318605_2018-12-31_10k_is.htm",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000156459019003165/R4.htm",
+            "sha256": "407a852048efcd444d449b9e614399b2c6787554b122f2e9f1b3e2da1a82b312",
+            "bytes": 84931,
+            "confidence": 0.5,
+            "matched_anchors": [
+                "revenue",
+                "sales",
+                "gross profit",
+                "net income",
+                "net loss"
+            ]
+        },
+        "bs": {
+            "source_html_file": "R2.htm",
+            "short_name": "Consolidated Balance Sheets",
+            "local_file": "0001318605_2018-12-31_10k_bs.htm",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000156459019003165/R2.htm",
+            "sha256": "9c242e71efe904857fe305dd98c177cc34470b01f8860867a240cb16d2017c57",
+            "bytes": 101596,
+            "confidence": 0.6,
+            "matched_anchors": [
+                "total assets",
+                "total liabilities",
+                "current assets",
+                "current liabilities",
+                "stockholders' equity",
+                "accumulated deficit"
+            ]
+        },
+        "cf": {
+            "source_html_file": "R8.htm",
+            "short_name": "Consolidated Statements of Cash Flows",
+            "local_file": "0001318605_2018-12-31_10k_cf.htm",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000156459019003165/R8.htm",
+            "sha256": "f84949677da961644ec639e044a1be27b3ba1da54818e8ba85cea2b0658584a8",
+            "bytes": 119864,
+            "confidence": 0.67,
+            "matched_anchors": [
+                "operating activities",
+                "investing activities",
+                "financing activities",
+                "cash and cash equivalents"
+            ]
+        }
+    },
+    "downloaded_at": "2026-12-03T16:49:47Z"
+}
