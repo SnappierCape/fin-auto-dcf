@@ -693,36 +693,30 @@ def find_converted(
     """Locates the converted .json file under CONVERTED_DIR.
 
     Conventions:
-    - If report_date is specified, matches <cik>_<report_date>_<stmt>.json.
+    - Always expects date-qualified files: <cik>_<report_date>_<stmt>.json.
+    - If report_date is specified, matches that exact filing.
     - If report_date is omitted, sorts matching files chronologically and
       returns the most recent fiscal year (hits[-1]).
-    - Falls back to legacy non-dated <cik>_<stmt>.json if present.
     """
     cik10 = normalize_cik(cik)
 
-    # If a specific report date is given, match that exact filename pattern.
+    # If a specific report date is given, match that exact filename.
     if report_date:
-        pattern = f"{cik10}_{report_date}_{stmt}.json"
-        hits = list(CONVERTED_DIR.glob(pattern))
-        if not hits:
+        target = CONVERTED_DIR / f"{cik10}_{report_date}_{stmt}.json"
+        if not target.is_file():
             sys.exit(
-                f"map: no converted filing matching {pattern} in "
+                f"map: no converted filing matching {target.name} in "
                 f"{CONVERTED_DIR}"
             )
-        return hits[0]
+        return target
 
     # Gather all historical converted files for this CIK and stmt.
     hits = sorted(CONVERTED_DIR.glob(f"{cik10}_*_{stmt}.json"))
     if hits:
         return hits[-1]
 
-    # Legacy fallback if files were created without a report date.
-    legacy = CONVERTED_DIR / f"{cik10}_{stmt}.json"
-    if legacy.is_file():
-        return legacy
-
     known = sorted(
-        {p.name.split("_")[0] for p in CONVERTED_DIR.glob("*_*.json")}
+        {p.name.split("_")[0] for p in CONVERTED_DIR.glob("*_*_*.json")}
     )
     sys.exit(
         f"map: no converted {stmt} files for CIK {cik10} in "
@@ -741,13 +735,10 @@ def map_statement(
 ) -> Path:
     """Full automatic pass: locate converted file, call Ollama, write JSON."""
     src = find_converted(cik, stmt, report_date=report_date)
-    parts = src.name.removesuffix(".json").split("_")
-    actual_date = parts[1] if len(parts) >= 3 else ""
+    actual_date = src.stem.split("_")[1]
     cik10 = normalize_cik(cik)
 
-    stem = (
-        f"{cik10}_{actual_date}_{stmt}" if actual_date else f"{cik10}_{stmt}"
-    )
+    stem = f"{cik10}_{actual_date}_{stmt}"
     dest = out if out is not None else (MAPPED_DIR / f"{stem}.json")
 
     records = load_records(src)
@@ -844,8 +835,7 @@ def main(argv=None) -> int:
         mapped_paths = []
         for s in stmts:
             for p in sorted(CONVERTED_DIR.glob(f"{cik}_*_{s}.json")):
-                parts = p.name.removesuffix(".json").split("_")
-                rep_date = parts[1] if len(parts) >= 3 else None
+                rep_date = p.stem.split("_")[1]
                 mapped_paths.append(
                     map_statement(
                         cik,
