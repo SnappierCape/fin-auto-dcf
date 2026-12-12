@@ -1,0 +1,65 @@
+{
+    "cik": "0001318605",
+    "issuer": "Tesla, Inc.",
+    "tickers": [
+        "TSLA"
+    ],
+    "form": "10-K",
+    "filing_date": "2021-02-08",
+    "report_date": "2020-12-31",
+    "accession": "0001564590-21-004599",
+    "primary_document": "tsla-10k_20201231.htm",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000156459021004599/tsla-10k_20201231.htm",
+    "sha256": "e529195becd45559f5df36ffc3075ae8b0dc533ded97d3ca7d230e31ba754ba4",
+    "bytes": 7334419,
+    "statements": {
+        "is": {
+            "source_html_file": "R4.htm",
+            "short_name": "Consolidated Statements of Operations",
+            "local_file": "0001318605_2020-12-31_10k_is.htm",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000156459021004599/R4.htm",
+            "sha256": "a60146e1327be72e927fa5cdca262ef6f3ece586ea867378b86c792c6451ed69",
+            "bytes": 118754,
+            "confidence": 0.4,
+            "matched_anchors": [
+                "revenue",
+                "sales",
+                "gross profit",
+                "net income"
+            ]
+        },
+        "bs": {
+            "source_html_file": "R2.htm",
+            "short_name": "Consolidated Balance Sheets",
+            "local_file": "0001318605_2020-12-31_10k_bs.htm",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000156459021004599/R2.htm",
+            "sha256": "2f545390859828e860b4bd9188cc0d4a9d5d5591814939e3f828c0129942317c",
+            "bytes": 105880,
+            "confidence": 0.6,
+            "matched_anchors": [
+                "total assets",
+                "total liabilities",
+                "current assets",
+                "current liabilities",
+                "stockholders' equity",
+                "accumulated deficit"
+            ]
+        },
+        "cf": {
+            "source_html_file": "R9.htm",
+            "short_name": "Consolidated Statements of Cash Flows",
+            "local_file": "0001318605_2020-12-31_10k_cf.htm",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000156459021004599/R9.htm",
+            "sha256": "e14106ea3b3a53ceb70a18564f4218b348bf294d96efce0cc91aaaa5d182200d",
+            "bytes": 118083,
+            "confidence": 0.67,
+            "matched_anchors": [
+                "operating activities",
+                "investing activities",
+                "financing activities",
+                "cash and cash equivalents"
+            ]
+        }
+    },
+    "downloaded_at": "2026-12-03T16:49:40Z"
+}

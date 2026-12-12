@@ -1,0 +1,65 @@
+{
+    "cik": "0001018724",
+    "issuer": "AMAZON COM INC",
+    "tickers": [
+        "AMZN"
+    ],
+    "form": "10-K",
+    "filing_date": "2017-02-10",
+    "report_date": "2016-12-31",
+    "accession": "0001018724-17-000011",
+    "primary_document": "amzn-20161231x10k.htm",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872417000011/amzn-20161231x10k.htm",
+    "sha256": "37bd51be9503d83654528fd39358e81a0f1bc9410d8643d086cb7f3b5c95decd",
+    "bytes": 2176548,
+    "statements": {
+        "is": {
+            "source_html_file": "R3.htm",
+            "short_name": "Consolidated Statements Of Operations",
+            "local_file": "0001018724_2016-12-31_10k_is.htm",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872417000011/R3.htm",
+            "sha256": "5636c7fee09ae9f7beb9134692d2029e7f8868f7a3d716f2cb5f00b19c8e81b3",
+            "bytes": 57672,
+            "confidence": 0.4,
+            "matched_anchors": [
+                "revenue",
+                "sales",
+                "operating income",
+                "net income"
+            ]
+        },
+        "bs": {
+            "source_html_file": "R6.htm",
+            "short_name": "Consolidated Balance Sheets",
+            "local_file": "0001018724_2016-12-31_10k_bs.htm",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872417000011/R6.htm",
+            "sha256": "faa051705043ab85984e4b69a761c2ce42e9b7d0662c26bcaa2388a0da2b2241",
+            "bytes": 67737,
+            "confidence": 0.6,
+            "matched_anchors": [
+                "total assets",
+                "total liabilities",
+                "current assets",
+                "current liabilities",
+                "stockholders' equity",
+                "retained earnings"
+            ]
+        },
+        "cf": {
+            "source_html_file": "R2.htm",
+            "short_name": "Consolidated Statements Of Cash Flows",
+            "local_file": "0001018724_2016-12-31_10k_cf.htm",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872417000011/R2.htm",
+            "sha256": "991be6405d273774fdca9aec3501d29073d4846ee50ace7912c79ffac643ef14",
+            "bytes": 89618,
+            "confidence": 0.67,
+            "matched_anchors": [
+                "operating activities",
+                "investing activities",
+                "financing activities",
+                "cash and cash equivalents"
+            ]
+        }
+    },
+    "downloaded_at": "2026-12-03T16:53:43Z"
+}

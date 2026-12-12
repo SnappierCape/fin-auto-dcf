@@ -10,20 +10,21 @@
     "accession": "0001628280-26-003952",
     "primary_document": "tsla-20251231.htm",
     "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
-    "sha256": "90d5d2bc4057df41c645f85dcebe575af9b0953a6a1902d189297bec17fd440a",
-    "bytes": 2391529,
+    "sha256": "2f6658bee94456959ec6fdbed12ccff5304946b8c2883c344c39b0b56461d96f",
+    "bytes": 2391635,
     "statements": {
         "is": {
             "source_html_file": "R5.htm",
             "short_name": "Consolidated Statements of Operations",
             "local_file": "0001318605_2025-12-31_10k_is.htm",
             "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/R5.htm",
-            "sha256": "0be1fc3996a8b56077dee803bae77a5aca711085681ccf4fadca287d25a23b0f",
-            "bytes": 136127,
-            "confidence": 0.5,
+            "sha256": "8a67925425a66d7a6ec597d5e7366c442fe141ba22988afc3210dd6a1c4dd2ca",
+            "bytes": 136233,
+            "confidence": 0.4,
             "matched_anchors": [
                 "revenue",
                 "sales",
+                "gross profit",
                 "net income"
             ]
         },
@@ -32,12 +33,14 @@
             "short_name": "Consolidated Balance Sheets",
             "local_file": "0001318605_2025-12-31_10k_bs.htm",
             "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/R3.htm",
-            "sha256": "49f449d51dbb5f898c24fbf24dd351c947a52fde7e42bf99b00f7c3af6130fab",
-            "bytes": 129185,
-            "confidence": 0.8,
+            "sha256": "a537e649baa7f3055e55b5da52bd30af72664d32c5125d10fe3048c65fbe1b2c",
+            "bytes": 129291,
+            "confidence": 0.6,
             "matched_anchors": [
                 "total assets",
                 "total liabilities",
+                "current assets",
+                "current liabilities",
                 "stockholders' equity",
                 "retained earnings"
             ]
@@ -47,9 +50,9 @@
             "short_name": "Consolidated Statements of Cash Flows",
             "local_file": "0001318605_2025-12-31_10k_cf.htm",
             "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/R9.htm",
-            "sha256": "0db5aaf3d0fa2648c0bc40b2344a0a966294b11c8c07db402cb8cd8e87a7625f",
-            "bytes": 102831,
-            "confidence": 1.0,
+            "sha256": "d5bd3f685fec145abf4b3a31b5292de4c092a0fa05f22102b2540aba6283c3ce",
+            "bytes": 102937,
+            "confidence": 0.67,
             "matched_anchors": [
                 "operating activities",
                 "investing activities",
@@ -58,5 +61,5 @@
             ]
         }
     },
-    "downloaded_at": "2026-08-31T10:50:30Z"
+    "downloaded_at": "2026-12-03T16:49:23Z"
 }
