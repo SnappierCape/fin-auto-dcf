@@ -60,6 +60,8 @@ from bs4 import BeautifulSoup
 LLM_DIR = Path(__file__).resolve().parent
 DATA_DIR = LLM_DIR.parents[1] / "data" / "10k"
 OUTPUT_DIR = LLM_DIR.parents[1] / "data" / "converted"
+Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
+
 STATEMENTS = ("is", "bs", "cf")  # valid statement names
 
 

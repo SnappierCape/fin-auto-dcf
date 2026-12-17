@@ -60,6 +60,7 @@ CONVERTED_DIR = ROOT / "data" / "converted"
 EXAMPLE_DIR = ROOT / "data" / "example_mappings"
 GOLDEN_DIR = ROOT / "data" / "golden"
 MAPPED_DIR = ROOT / "data" / "mapped"
+Path(MAPPED_DIR).mkdir(parents=True, exist_ok=True)
 
 # This is useful to find where to insert the canonical names block and the
 # few-shots block.

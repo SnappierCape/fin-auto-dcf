@@ -16,7 +16,7 @@ Modes of operation:
    If fewer than 10 usable fiscal years exist, or if any year fails,
    the script hard-rejects cleanly before writing anything to disk.
 2. Single-Statement / Single-Year Debugging Mode:
-   Supports fetching a single fiscal year or single statement via CLI
+   Supports ingesting a single fiscal year or single statement via CLI
    flags (--single, --year, --stmt) without requiring 10 years.
 
 Outputs per fiscal year under data/10k/ :
@@ -29,13 +29,13 @@ Outputs per fiscal year under data/10k/ :
 Usage
 -----
     # Ingest full 10-year historical set (default)
-    uv run src/ingest/fetch_edgar_10k.py 0000789019
+    uv run src/ingest/ingest_edgar_10k.py 0000789019
 
     # Ingest single most recent fiscal year (legacy mode)
-    uv run src/ingest/fetch_edgar_10k.py 0000789019 --single
+    uv run src/ingest/ingest_edgar_10k.py 0000789019 --single
 
     # Ingest a specific statement for a specific fiscal year
-    uv run src/ingest/fetch_edgar_10k.py 0000789019 --year 2024 --stmt is
+    uv run src/ingest/ingest_edgar_10k.py 0000789019 --year 2024 --stmt is
 """
 
 from __future__ import annotations
@@ -77,6 +77,7 @@ ARCHIVE_BASE = "https://www.sec.gov/Archives/edgar/data/{cik_dir}/{acc}/"
 # Repo root configuration.
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 OUT_DIR = REPO_ROOT / "data" / "10k"
+Path(OUT_DIR).mkdir(parents=True, exist_ok=True)
 
 # Static v1 historical depth requirement (years) and stub-period threshold.
 HISTORY_YEARS = 10
@@ -887,7 +888,7 @@ def commit_prepared_bundles(
 # =============================================================================
 
 def main(argv: list[str] | None = None) -> None:
-    """Fetch 10-K bundles and statements from SEC EDGAR.
+    """Ingest 10-K bundles and statements from SEC EDGAR.
 
     Supports bulk 10-year historical set ingestion (default, all-or-nothing)
     as well as single-statement / single-year debug modes.

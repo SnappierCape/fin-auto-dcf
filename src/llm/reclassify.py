@@ -44,9 +44,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 MAPPED_DIR = ROOT / "data" / "mapped"
 RECLASSIFIED_DIR = ROOT / "data" / "reclassified"
+Path(RECLASSIFIED_DIR).mkdir(parents=True, exist_ok=True)
 HTM_DIR = ROOT / "data" / "10k"
 
-STATEMENTS = ("is", "bs", "cf")
+STATEMENTS = {"is", "bs", "cf"}
 
 
 # -----------------------------------------------------------------------------
@@ -108,7 +109,7 @@ def check_mapped(path: Path = MAPPED_DIR) -> bool:
             by_year[key] = set()
         by_year[key].add(stmt)
         
-    # ── Check that the dict contains 3 stmts per year ────────────────────
+    # ── Check that the dict contains 3 stmts per year ────────────────────────
     year_count = 0
     for (cik, date), stmts in by_year.items():
         if stmts != STATEMENTS:
