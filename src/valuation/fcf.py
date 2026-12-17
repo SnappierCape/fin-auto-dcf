@@ -44,6 +44,7 @@ import sys
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 OUTPUT_DIR = ROOT_DIR / "data" / "fcf"
+Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
 RECLASSIFIED_DIR = ROOT_DIR / "data" / "reclassified"
 
 STATEMENTS = ("is", "bs", "cf")

@@ -9,3 +9,10 @@ uv.lock
 .DS_Store
 .idea/
 .vscode/
+
+# Data folders
+data/10k/
+data/converted/
+data/reclassified/
+data/mapped/
+data/fcf/
