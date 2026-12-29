@@ -32,7 +32,8 @@ For every record, either:
 
 1. Map it to exactly one line item of the canonical schema.
 2. Decide it has no counterpart and mark it unmapped.
-3. Aggregate it with another record in the destination.
+
+You can map multiple items to the same canonical item.
 
 Never guess. A record you cannot map confidently is unmapped — with a reason — not a wrong mapping. Every input id must appear exactly once in your output. No more, no fewer.
 
@@ -68,7 +69,7 @@ no further indentation, no comments.
    "mappings": [     
       {  
          "id": "34088_is_001",
-         "target": "income_statement.revenue",
+         "target": "is.revenue",
          "transform": "renamed",
          "reason": "total net sales is the pipeline's revenue line"
       },
@@ -86,8 +87,8 @@ no further indentation, no comments.
 - Mapped: "target" is a dotted "<bucket>.<line_item>" path from the canonical target tree, "transform" is one of the values above, "reason" is optional.
 - Unmapped: "target" is null, "transform" is null, and "reason" is mandatory.
 
-## Few-shot examples
+## Example
 
-The 3 hand-reclassified examples below — input (converted records) and output (mapped json) — are part of this contract and give you real-world human-made mapping decisions. Follow their mapping style, their transform choices, their reason style, and their output shape exactly.
+The hand-reclassified example below — input (converted records) and output (mapped json) — are part of this contract and give you real-world human-made mapping decisions. Follow their mapping style, their transform choices, their reason style, and their output shape exactly.
 
 <few_shots_anchor>
