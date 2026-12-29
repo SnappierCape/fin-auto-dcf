@@ -68,10 +68,11 @@ FEW_SHOT_ANCHOR = "<few_shots_anchor>"
 CANONICAL_NAMES_ANCHOR = "<canonical_names_anchor>"
 
 DEFAULT_URL = "http://127.0.0.1:11434"
-DEFAULT_MODEL = "qwen3.8:27b-agent"
+DEFAULT_MODEL = "qwen3.8:27b-mtp-q4_K_M"
 
 TIMEOUT_SECONDS = 590
 KEEP_ALIVE = "30m"
+NUM_CTX = 24576
 
 ENCODING = "utf-8"
 
@@ -178,7 +179,7 @@ def load_records(path: Path) -> list[dict]:
     return raw
 
 
-def load_mapped_examples() -> list[dict[str, list[dict], list[dict]]]:
+def load_mapped_examples(stmt: str) -> dict[str, dict]:
     """Builds the 3 few-shot (company, input_records, output_map) pairs.
 
     Inputs and outputs come from "data/example_mappings/".
@@ -193,36 +194,28 @@ def load_mapped_examples() -> list[dict[str, list[dict], list[dict]]]:
     # Initialize empty dict to collect example files.    
     examples: dict[str, dict] = {}
 
-    if EXAMPLE_DIR.is_dir():
-        
-        # Cycle each file in the dir.
-        for path in sorted(EXAMPLE_DIR.glob("*.json")):
-            tick, _, file_type = path.stem.split("_", maxsplit=2)  # split by "_"
-            
-            # Add the cik only one time.
-            if tick not in examples:
-                examples[tick] = {"tick": tick}
-            
-            content = json.loads(path.read_text(encoding=ENCODING))
-            
-            # Group by cik and divide input from output.
-            if file_type == "converted":
-                examples[tick]["input"] = content
-            elif file_type == "mapped":
-                examples[tick]["output"] = content
-
-        # Check if all the files are present.
-        if len(examples) != 3:
-            raise ValueError(
-                f"Expected 3 example CIK pairs, found {len(examples)}"
-            )
-    else:
+    if not EXAMPLE_DIR.is_dir():
         print(f"warning: {EXAMPLE_DIR} not found", file=sys.stderr)
+        return examples
+    
+    for path in sorted(EXAMPLE_DIR.glob(f"*_{stmt}_*.json")):
+        tick, _, file_type = path.stem.split("_", maxsplit=2)
+        if tick not in examples:
+            examples[tick] = {}
 
-    return list(examples.values())
+        content = json.loads(path.read_text(encoding=ENCODING))
+        if file_type == "converted":
+            examples[tick]["input"] = content
+        elif file_type == "mapped":
+            examples[tick]["output"] = content
+
+    if not examples:
+        raise ValueError(f"No example pair found for statement {stmt!r}")
+
+    return examples
 
 
-def build_few_shots_block(examples: list[tuple[str, list[dict], list[dict]]]) -> str:
+def build_few_shots_block(examples: dict[str, dict]) -> str:
     """Renders the "## Few-shot examples" section of the system prompt.
 
     Mirrors the hand-crafted structure in "prompt.md": one
@@ -235,65 +228,62 @@ def build_few_shots_block(examples: list[tuple[str, list[dict], list[dict]]]) ->
     if not examples:
         raise ValueError(f"Few-shot examples not found.")
     
-    # Initialize empty list to hold the 3 blocks.
     blocks = []
-    
-    # Populate with the 3 examples one below the other.
-    for i, example in enumerate(examples, start=1):
-        tick = example["tick"]
+    for i, (tick, example) in enumerate(examples.items(), start=1):
         input_json = json.dumps(example["input"], ensure_ascii=False, indent=2)
         output_json = json.dumps(example["output"], ensure_ascii=False, indent=2)
-        
-        # Append new block to the blocks.
+
         blocks.append(
             f"### Example {i} ({tick})\n\n"
             f"**Input - 10-k extracted records:**\n\n"
             f"```json\n{input_json}\n```\n\n"
             f"**Output — mapped statements:**\n\n"
-            f"```json\n{output_json}\n\n```"
+            f"```json\n{output_json}\n```"
         )
-    
-    # Signal the end of the "few-shots" section.
-    blocks.append(f"<end_of_examples>\n\n")
-    
-    # Join blocks together in a single markdown text.
+
+    blocks.append("<end_of_examples>\n\n")
     return "\n\n".join(blocks) + "\n"
 
 
-def build_canonical_names_block() -> dict[list[str]]:
+def build_canonical_names_block(stmt: str) -> str:
     """Builds the canonical names block to insert in the system prompt.
     
-    Fetches "data/canonical_schema.json", extracts only the "statements"
-    sub-dict, and returns only the possible canonical names for every bucket
-    and every item in this format:
+    Fetches "data/canonical_schema.json", extracts only the current statement's
+    buckets and items, and returns them as a string to be injected in Ollama.
     
-    {
-        'is': ['revenue', 'cost_of_revenue', 'gross_profit', ...],
-        'current_assets': ['cash_and_eq', 'st_investments', 'a_r', ...],
-        'non_current_assets': ['p_p_e', 'lease', 'goodwill', ...],
-        ...
-    }
+    Output format:
+    
+        {'is': ['revenue', 'cost_of_revenue', 'gross_profit', ...]}
+        
+        or
+        
+        {'current_assets': ['cash_and_eq', 'st_investments', 'a_r', ...]}
+        
+        or
+        
+        {'cfo': ['net_income', 'd_a', 'nwc_a_p', ...]}
     """
     # Open the canonical schema .json file and load it into a python dict.
     with open(CANONICAL_SCHEMA, "r", encoding=ENCODING) as canon_file:
         canon = json.load(canon_file)
 
-    # Ectract only the 'statements' sub-dict we are interested in.
-    statements = canon['statements']
-
-    canonical_names = {}
-
-    # Cycle through each bucket and collect all the canonical names of
-    # the items inside the bucket in a simple list.  This way, the LLM
-    # will know what possible bucket and item names are available.
-    for bucket_name, bucket_content in statements.items():
-        items = list(bucket_content.keys())  # extract all the possible items for this bucket
-        canonical_names[bucket_name] = items
+    canon_names = {}
     
-    return str(canonical_names)
+    # The is is flat, there are no inner buckets.
+    if stmt == "is":
+        items = list(canon["is"].keys())  # extract all the items of the is
+        canon_names["is"] = items
+
+    # bs and cf have inner buckets ("current_assets", "equity", "cff", etc...)
+    else:
+        for bucket, content in canon[stmt].items():
+            items = list(content.keys())
+            canon_names[bucket] = items
+    
+    return json.dumps(canon_names, separators=(",", ":"))
     
 
-def build_system_prompt() -> str:
+def build_system_prompt(stmt: str) -> str:
     """Injects the few-shots and the canonical names section in "prompt.md".
     
     Fetches the naked "prompt.md", and fills it
@@ -339,9 +329,9 @@ def build_system_prompt() -> str:
     # in between.
     return (
         head
-        + build_canonical_names_block()
+        + build_canonical_names_block(stmt)
         + mid
-        + build_few_shots_block(load_mapped_examples())
+        + build_few_shots_block(load_mapped_examples(stmt))
     )
 
 
@@ -363,7 +353,8 @@ def call_ollama(
         "stream": False,  # avoid unnecessary reasoning output
         "format": MAP_SCHEMA,
         "keep_alive": KEEP_ALIVE,
-        "options": {"temperature": 0},
+        "think": False,
+        "options": {"temperature": 0, "num_ctx": NUM_CTX},
         "messages": [
             {"role": "system", "content": system_prompt},
             {
@@ -746,12 +737,40 @@ def map_statement(
     prompt = (
         system_prompt
         if system_prompt is not None
-        else build_system_prompt()
+        else build_system_prompt(stmt)
     )
 
     # ── Ollama call ──────────────────────────────────────────────────────────
     started = time.monotonic()
     body = call_ollama(prompt, records, url, model)
+    
+    pp_n = body.get("prompt_eval_count") or 0
+    tg_n = body.get("eval_count") or 0
+    total_tok = pp_n + tg_n
+    pct_ctx = 100.0 * total_tok / NUM_CTX
+    headroom = NUM_CTX - total_tok
+
+    load_s = (body.get("load_duration") or 0) / 1e9
+    pp_s = (body.get("prompt_eval_duration") or 0) / 1e9
+    tg_s = (body.get("eval_duration") or 0) / 1e9
+    msg = body.get("message") if isinstance(body.get("message"), dict) else {}
+    think_len = len((msg.get("thinking") or "").strip())
+
+    print(
+        f"  tokens={total_tok}/{NUM_CTX} ({pct_ctx:.1f}%, {headroom} free) | "
+        f"prompt={pp_n} + out={tg_n} | think_chars={think_len}"
+    )
+    print(
+        f"  load={load_s:.2f}s | "
+        f"prefill={pp_s:.2f}s ({pp_n / pp_s if pp_s else 0:.0f} t/s) | "
+        f"decode={tg_s:.2f}s ({tg_n / tg_s if tg_s else 0:.0f} t/s)"
+    )
+    if pp_n >= NUM_CTX:
+        print(
+            f"  WARNING: prompt hit NUM_CTX ({NUM_CTX}) — input likely truncated",
+            file=sys.stderr,
+        )
+    
     decisions = parse_response(body)
     by_id = validate_decisions(records, decisions)
     merged = merge_records(records, by_id)
@@ -832,9 +851,9 @@ def main(argv=None) -> int:
         if args.date is not None:
             parser.error("--date cannot be used with --all")
         stmts = [args.stmt] if args.stmt else STATEMENTS
-        system_prompt = build_system_prompt()
         mapped_paths = []
         for s in stmts:
+            system_prompt = build_system_prompt(s)
             for p in sorted(CONVERTED_DIR.glob(f"{cik}_*_{s}.json")):
                 rep_date = p.stem.split("_")[1]
                 mapped_paths.append(

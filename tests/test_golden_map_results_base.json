@@ -1,0 +1,2296 @@
+{
+  "summary": {
+    "generated_utc": "2026-12-27T20:16:54+00:00",
+    "cases_total": 60,
+    "cases_clean": 11,
+    "cases_with_errors": 3,
+    "rows_total": 2085,
+    "rows_exact": 1952,
+    "overall_exact_acc_pct": 93.62,
+    "total_duration_s": 4104.32,
+    "stage_totals_s": {
+      "ingest_time": 66.79,
+      "convert_time": 6.94,
+      "map_s": 3779.59
+    }
+  },
+  "cases": [
+    {
+      "cik": "0000018230",
+      "stmt": "bs",
+      "report_date": "2025-12-31",
+      "rows": 53,
+      "target_ok": 52,
+      "exact": 52,
+      "wrong_target": 1,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 98.11,
+      "exact_acc_pct": 98.11,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.26,
+        "convert_time": 0.18,
+        "map_s": 75.44,
+        "total_s": 76.88
+      },
+      "discrepancies": [
+        {
+          "order": 32,
+          "kind": "wrong_target",
+          "golden": "equity.share_capital",
+          "model": null,
+          "label": "Common stock, par value (in dollars per share)"
+        }
+      ]
+    },
+    {
+      "cik": "0000018230",
+      "stmt": "cf",
+      "report_date": "2025-12-31",
+      "rows": 51,
+      "target_ok": 49,
+      "exact": 49,
+      "wrong_target": 2,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 96.08,
+      "exact_acc_pct": 96.08,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.46,
+        "convert_time": 0.13,
+        "map_s": 83.77,
+        "total_s": 85.36
+      },
+      "discrepancies": [
+        {
+          "order": 21,
+          "kind": "wrong_target",
+          "golden": "cfi.other_cfi",
+          "model": "cfi.capex",
+          "label": "Expenditures for equipment leased to others"
+        },
+        {
+          "order": 36,
+          "kind": "wrong_target",
+          "golden": "cff.other_cff",
+          "model": "cff.share_repurchases",
+          "label": "Excise tax paid on purchases of common stock"
+        }
+      ]
+    },
+    {
+      "cik": "0000018230",
+      "stmt": "is",
+      "report_date": "2025-12-31",
+      "rows": 33,
+      "target_ok": 31,
+      "exact": 31,
+      "wrong_target": 2,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 93.94,
+      "exact_acc_pct": 93.94,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.29,
+        "convert_time": 0.13,
+        "map_s": 60.63,
+        "total_s": 62.04
+      },
+      "discrepancies": [
+        {
+          "order": 13,
+          "kind": "wrong_target",
+          "golden": "is.net_consolidated_income",
+          "model": null,
+          "label": "Profit of consolidated companies"
+        },
+        {
+          "order": 15,
+          "kind": "wrong_target",
+          "golden": null,
+          "model": "is.net_consolidated_income",
+          "label": "Profit of consolidated and affiliated companies"
+        }
+      ]
+    },
+    {
+      "cik": "0000027904",
+      "stmt": "bs",
+      "report_date": "2025-12-31",
+      "rows": 47,
+      "target_ok": 44,
+      "exact": 42,
+      "wrong_target": 3,
+      "wrong_transform": 2,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 93.62,
+      "exact_acc_pct": 89.36,
+      "clean": false,
+      "timings": {
+        "ingest_time": 0.94,
+        "convert_time": 0.23,
+        "map_s": 78.88,
+        "total_s": 80.05
+      },
+      "discrepancies": [
+        {
+          "order": 5,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Prepaid expenses and other"
+        },
+        {
+          "order": 21,
+          "kind": "wrong_target",
+          "golden": "current_liab.st_debt",
+          "model": "current_liab.other_current_liab",
+          "label": "Fuel card obligation"
+        },
+        {
+          "order": 22,
+          "kind": "wrong_target",
+          "golden": "current_liab.accrued_liab",
+          "model": "current_liab.other_current_liab",
+          "label": "Other accrued liabilities"
+        },
+        {
+          "order": 34,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Additional paid-in capital"
+        },
+        {
+          "order": 37,
+          "kind": "wrong_target",
+          "golden": null,
+          "model": "equity.share_capital",
+          "label": "Treasury stock, at cost, 6,498,109 and 8,098,971 shares"
+        }
+      ]
+    },
+    {
+      "cik": "0000027904",
+      "stmt": "cf",
+      "report_date": "2025-12-31",
+      "rows": 43,
+      "target_ok": 41,
+      "exact": 41,
+      "wrong_target": 2,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 95.35,
+      "exact_acc_pct": 95.35,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.02,
+        "convert_time": 0.16,
+        "map_s": 73.6,
+        "total_s": 74.77
+      },
+      "discrepancies": [
+        {
+          "order": 13,
+          "kind": "wrong_target",
+          "golden": "cfo.other_cfo",
+          "model": "cfo.nwc_other",
+          "label": "Other, net"
+        },
+        {
+          "order": 20,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Redemption of short-term investments"
+        }
+      ]
+    },
+    {
+      "cik": "0000027904",
+      "stmt": "is",
+      "report_date": "2025-12-31",
+      "rows": 39,
+      "target_ok": 38,
+      "exact": 37,
+      "wrong_target": 1,
+      "wrong_transform": 1,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 97.44,
+      "exact_acc_pct": 94.87,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.13,
+        "convert_time": 0.21,
+        "map_s": 68.89,
+        "total_s": 70.23
+      },
+      "discrepancies": [
+        {
+          "order": 17,
+          "kind": "wrong_target",
+          "golden": "is.other_op_income_expenses",
+          "model": "is.cost_of_revenue",
+          "label": "Other"
+        },
+        {
+          "order": 23,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Loss on extinguishment of debt"
+        }
+      ]
+    },
+    {
+      "cik": "0000034088",
+      "stmt": "bs",
+      "report_date": "2025-12-31",
+      "rows": 39,
+      "target_ok": 37,
+      "exact": 35,
+      "wrong_target": 2,
+      "wrong_transform": 2,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 94.87,
+      "exact_acc_pct": 89.74,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.27,
+        "convert_time": 0.22,
+        "map_s": 68.91,
+        "total_s": 70.4
+      },
+      "discrepancies": [
+        {
+          "order": 3,
+          "kind": "wrong_target",
+          "golden": "current_assets.cash_and_eq",
+          "model": "current_assets.other_current_asset",
+          "label": "Cash and cash equivalents \u2013 restricted"
+        },
+        {
+          "order": 6,
+          "kind": "wrong_target",
+          "golden": "current_assets.inv_total",
+          "model": "current_assets.inv_finished",
+          "label": "Crude oil, products and merchandise"
+        },
+        {
+          "order": 12,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Other assets, including intangibles \u2013 net"
+        },
+        {
+          "order": 16,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Accounts payable and accrued liabilities"
+        }
+      ]
+    },
+    {
+      "cik": "0000034088",
+      "stmt": "cf",
+      "report_date": "2025-12-31",
+      "rows": 40,
+      "target_ok": 37,
+      "exact": 37,
+      "wrong_target": 3,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 92.5,
+      "exact_acc_pct": 92.5,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.25,
+        "convert_time": 0.23,
+        "map_s": 71.81,
+        "total_s": 73.29
+      },
+      "discrepancies": [
+        {
+          "order": 19,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Proceeds from asset sales and returns of investments"
+        },
+        {
+          "order": 27,
+          "kind": "wrong_target",
+          "golden": "cff.other_cff",
+          "model": "cff.debt_issuance",
+          "label": "Additions to short-term debt"
+        },
+        {
+          "order": 28,
+          "kind": "wrong_target",
+          "golden": "cff.other_cff",
+          "model": "cff.debt_repayment",
+          "label": "Reductions in short-term debt"
+        }
+      ]
+    },
+    {
+      "cik": "0000034088",
+      "stmt": "is",
+      "report_date": "2025-12-31",
+      "rows": 28,
+      "target_ok": 28,
+      "exact": 28,
+      "wrong_target": 0,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 100.0,
+      "clean": true,
+      "timings": {
+        "ingest_time": 1.26,
+        "convert_time": 0.12,
+        "map_s": 55.59,
+        "total_s": 56.97
+      },
+      "discrepancies": []
+    },
+    {
+      "cik": "0000063908",
+      "stmt": "bs",
+      "report_date": "2025-12-31",
+      "rows": 40,
+      "target_ok": 38,
+      "exact": 37,
+      "wrong_target": 2,
+      "wrong_transform": 1,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 95.0,
+      "exact_acc_pct": 92.5,
+      "clean": false,
+      "timings": {
+        "ingest_time": 0.94,
+        "convert_time": 0.22,
+        "map_s": 70.64,
+        "total_s": 71.8
+      },
+      "discrepancies": [
+        {
+          "order": 23,
+          "kind": "wrong_target",
+          "golden": "current_liab.other_current_liab",
+          "model": "current_liab.accrued_liab",
+          "label": "Accrued interest"
+        },
+        {
+          "order": 35,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Additional paid-in capital"
+        },
+        {
+          "order": 38,
+          "kind": "wrong_target",
+          "golden": null,
+          "model": "equity.share_capital",
+          "label": "Common stock in treasury, at cost; 950.0 and 945.4 million shares"
+        }
+      ]
+    },
+    {
+      "cik": "0000063908",
+      "stmt": "cf",
+      "report_date": "2025-12-31",
+      "rows": 38,
+      "target_ok": 37,
+      "exact": 36,
+      "wrong_target": 1,
+      "wrong_transform": 1,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 97.37,
+      "exact_acc_pct": 94.74,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.2,
+        "convert_time": 0.12,
+        "map_s": 68.28,
+        "total_s": 69.61
+      },
+      "discrepancies": [
+        {
+          "order": 14,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Other accrued liabilities"
+        },
+        {
+          "order": 20,
+          "kind": "wrong_target",
+          "golden": "cfi.other_cfi",
+          "model": "cfi.proceeds_invest",
+          "label": "Sales of restaurant and other businesses"
+        }
+      ]
+    },
+    {
+      "cik": "0000063908",
+      "stmt": "is",
+      "report_date": "2025-12-31",
+      "rows": 26,
+      "target_ok": 26,
+      "exact": 25,
+      "wrong_target": 0,
+      "wrong_transform": 1,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 96.15,
+      "clean": false,
+      "timings": {
+        "ingest_time": 0.89,
+        "convert_time": 0.2,
+        "map_s": 53.63,
+        "total_s": 54.72
+      },
+      "discrepancies": [
+        {
+          "order": 8,
+          "kind": "wrong_transform",
+          "golden": "renamed",
+          "model": "reclassified",
+          "label": "Food & paper"
+        }
+      ]
+    },
+    {
+      "cik": "0000077476",
+      "stmt": "bs",
+      "report_date": "2025-12-27",
+      "rows": 40,
+      "target_ok": 39,
+      "exact": 37,
+      "wrong_target": 1,
+      "wrong_transform": 2,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 97.5,
+      "exact_acc_pct": 92.5,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.2,
+        "convert_time": 0.13,
+        "map_s": 70.62,
+        "total_s": 71.95
+      },
+      "discrepancies": [
+        {
+          "order": 18,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Accounts payable and other current liabilities"
+        },
+        {
+          "order": 29,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Additional Paid in Capital, Common Stock"
+        },
+        {
+          "order": 33,
+          "kind": "wrong_target",
+          "golden": "equity.share_capital",
+          "model": null,
+          "label": "Treasury Stock, Value"
+        }
+      ]
+    },
+    {
+      "cik": "0000077476",
+      "stmt": "cf",
+      "report_date": "2025-12-27",
+      "rows": 52,
+      "target_ok": 47,
+      "exact": 45,
+      "wrong_target": 5,
+      "wrong_transform": 2,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 90.38,
+      "exact_acc_pct": 86.54,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.65,
+        "convert_time": 0.13,
+        "map_s": 86.55,
+        "total_s": 88.34
+      },
+      "discrepancies": [
+        {
+          "order": 19,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Accounts payable and other current liabilities"
+        },
+        {
+          "order": 21,
+          "kind": "wrong_target",
+          "golden": "cfo.nwc_other",
+          "model": "cfo.other_cfo",
+          "label": "Other, net"
+        },
+        {
+          "order": 30,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "More than three months - maturities"
+        },
+        {
+          "order": 31,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "More than three months - Sales"
+        },
+        {
+          "order": 39,
+          "kind": "wrong_target",
+          "golden": "cff.debt_issuance",
+          "model": "cff.other_cff",
+          "label": "More than three months - proceeds"
+        },
+        {
+          "order": 40,
+          "kind": "wrong_target",
+          "golden": "cff.debt_repayment",
+          "model": "cff.other_cff",
+          "label": "More than three months - payments"
+        },
+        {
+          "order": 44,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Proceeds from exercises of stock options"
+        }
+      ]
+    },
+    {
+      "cik": "0000077476",
+      "stmt": "is",
+      "report_date": "2025-12-27",
+      "rows": 20,
+      "target_ok": 20,
+      "exact": 20,
+      "wrong_target": 0,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 100.0,
+      "clean": true,
+      "timings": {
+        "ingest_time": 1.15,
+        "convert_time": 0.1,
+        "map_s": 46.81,
+        "total_s": 48.06
+      },
+      "discrepancies": []
+    },
+    {
+      "cik": "0000078003",
+      "stmt": "bs",
+      "report_date": "2025-12-31",
+      "rows": 40,
+      "target_ok": 40,
+      "exact": 39,
+      "wrong_target": 0,
+      "wrong_transform": 1,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 97.5,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.3,
+        "convert_time": 0.11,
+        "map_s": 70.86,
+        "total_s": 72.27
+      },
+      "discrepancies": [
+        {
+          "order": 33,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Additional paid-in capital"
+        }
+      ]
+    },
+    {
+      "cik": "0000078003",
+      "stmt": "cf",
+      "report_date": "2025-12-31",
+      "rows": 50,
+      "target_ok": 45,
+      "exact": 45,
+      "wrong_target": 5,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 90.0,
+      "exact_acc_pct": 90.0,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.28,
+        "convert_time": 0.11,
+        "map_s": 82.97,
+        "total_s": 84.35
+      },
+      "discrepancies": [
+        {
+          "order": 24,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Proceeds from redemptions/sales of short-term investments"
+        },
+        {
+          "order": 25,
+          "kind": "wrong_target",
+          "golden": "cfi.other_cfi",
+          "model": null,
+          "label": "Net (purchases of)/proceeds from redemptions/sales of short-term investments with original maturities of three months or less"
+        },
+        {
+          "order": 27,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Proceeds from redemptions/sales of long-term investments"
+        },
+        {
+          "order": 28,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Proceeds from partial sales of investment in Haleon"
+        },
+        {
+          "order": 35,
+          "kind": "wrong_target",
+          "golden": "cff.other_cff",
+          "model": null,
+          "label": "Net (payments on)/proceeds from short-term borrowings with original maturities of three months or less"
+        }
+      ]
+    },
+    {
+      "cik": "0000078003",
+      "stmt": "is",
+      "report_date": "2025-12-31",
+      "rows": 31,
+      "target_ok": 28,
+      "exact": 28,
+      "wrong_target": 3,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 90.32,
+      "exact_acc_pct": 90.32,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.33,
+        "convert_time": 0.11,
+        "map_s": 59.32,
+        "total_s": 60.77
+      },
+      "discrepancies": [
+        {
+          "order": 7,
+          "kind": "wrong_target",
+          "golden": "is.other_op_income_expenses",
+          "model": "is.r_d",
+          "label": "Acquired in-process research and development expenses"
+        },
+        {
+          "order": 8,
+          "kind": "wrong_target",
+          "golden": "is.d_a",
+          "model": "is.other_op_income_expenses",
+          "label": "Amortization of intangible assets"
+        },
+        {
+          "order": 15,
+          "kind": "wrong_target",
+          "golden": "is.net_consolidated_income",
+          "model": null,
+          "label": "Net income before allocation to noncontrolling interests"
+        }
+      ]
+    },
+    {
+      "cik": "0000104169",
+      "stmt": "bs",
+      "report_date": "2026-01-31",
+      "rows": 36,
+      "target_ok": 35,
+      "exact": 32,
+      "wrong_target": 1,
+      "wrong_transform": 3,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 97.22,
+      "exact_acc_pct": 88.89,
+      "clean": false,
+      "timings": {
+        "ingest_time": 0.93,
+        "convert_time": 0.1,
+        "map_s": 66.28,
+        "total_s": 67.32
+      },
+      "discrepancies": [
+        {
+          "order": 5,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Prepaid expenses and other"
+        },
+        {
+          "order": 18,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Long-term debt due within one year"
+        },
+        {
+          "order": 27,
+          "kind": "wrong_target",
+          "golden": "equity.noncontrolling_interests",
+          "model": null,
+          "label": "Redeemable noncontrolling interest"
+        },
+        {
+          "order": 30,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Capital in excess of par value"
+        }
+      ]
+    },
+    {
+      "cik": "0000104169",
+      "stmt": "cf",
+      "report_date": "2026-01-31",
+      "rows": 39,
+      "target_ok": 38,
+      "exact": 38,
+      "wrong_target": 1,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 97.44,
+      "exact_acc_pct": 97.44,
+      "clean": false,
+      "timings": {
+        "ingest_time": 0.91,
+        "convert_time": 0.1,
+        "map_s": 69.55,
+        "total_s": 70.56
+      },
+      "discrepancies": [
+        {
+          "order": 18,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Proceeds from disposal of certain strategic investments"
+        }
+      ]
+    },
+    {
+      "cik": "0000104169",
+      "stmt": "is",
+      "report_date": "2026-01-31",
+      "rows": 26,
+      "target_ok": 24,
+      "exact": 24,
+      "wrong_target": 2,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 92.31,
+      "exact_acc_pct": 92.31,
+      "clean": false,
+      "timings": {
+        "ingest_time": 0.84,
+        "convert_time": 0.1,
+        "map_s": 53.6,
+        "total_s": 54.55
+      },
+      "discrepancies": [
+        {
+          "order": 2,
+          "kind": "wrong_target",
+          "golden": null,
+          "model": "is.revenue",
+          "label": "Net sales"
+        },
+        {
+          "order": 3,
+          "kind": "wrong_target",
+          "golden": null,
+          "model": "is.revenue",
+          "label": "Membership and other income"
+        }
+      ]
+    },
+    {
+      "cik": "0000200406",
+      "stmt": "bs",
+      "report_date": "2025-12-28",
+      "rows": 36,
+      "target_ok": 34,
+      "exact": 33,
+      "wrong_target": 2,
+      "wrong_transform": 1,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 94.44,
+      "exact_acc_pct": 91.67,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.55,
+        "convert_time": 0.11,
+        "map_s": 65.83,
+        "total_s": 67.49
+      },
+      "discrepancies": [
+        {
+          "order": 6,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Prepaid expenses and other receivables"
+        },
+        {
+          "order": 18,
+          "kind": "wrong_target",
+          "golden": "current_liab.other_current_liab",
+          "model": "current_liab.accrued_liab",
+          "label": "Accrued rebates, returns and promotions"
+        },
+        {
+          "order": 23,
+          "kind": "wrong_target",
+          "golden": "non_current_liab.other_non_current_liab",
+          "model": "non_current_liab.deferred_tax",
+          "label": "Deferred taxes on income"
+        }
+      ]
+    },
+    {
+      "cik": "0000200406",
+      "stmt": "cf",
+      "report_date": "2025-12-28",
+      "rows": 57,
+      "target_ok": 56,
+      "exact": 55,
+      "wrong_target": 1,
+      "wrong_transform": 1,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 98.25,
+      "exact_acc_pct": 96.49,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.3,
+        "convert_time": 0.11,
+        "map_s": 91.21,
+        "total_s": 92.63
+      },
+      "discrepancies": [
+        {
+          "order": 15,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Increase in accounts payable and accrued liabilities"
+        },
+        {
+          "order": 25,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Sales of investments"
+        }
+      ]
+    },
+    {
+      "cik": "0000200406",
+      "stmt": "is",
+      "report_date": "2025-12-28",
+      "rows": 26,
+      "target_ok": 24,
+      "exact": 24,
+      "wrong_target": 2,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 92.31,
+      "exact_acc_pct": 92.31,
+      "clean": false,
+      "timings": {
+        "ingest_time": 0.95,
+        "convert_time": 0.1,
+        "map_s": 53.44,
+        "total_s": 54.49
+      },
+      "discrepancies": [
+        {
+          "order": 14,
+          "kind": "wrong_target",
+          "golden": "is.net_consolidated_income",
+          "model": null,
+          "label": "Net earnings from continuing operations"
+        },
+        {
+          "order": 15,
+          "kind": "wrong_target",
+          "golden": "is.other_after_tax",
+          "model": null,
+          "label": "Net earnings from discontinued operations"
+        }
+      ]
+    },
+    {
+      "cik": "0000320187",
+      "stmt": "bs",
+      "report_date": "2026-05-31",
+      "rows": 37,
+      "target_ok": 37,
+      "exact": 36,
+      "wrong_target": 0,
+      "wrong_transform": 1,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 97.3,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.13,
+        "convert_time": 0.11,
+        "map_s": 66.6,
+        "total_s": 67.84
+      },
+      "discrepancies": [
+        {
+          "order": 27,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Capital in excess of stated value"
+        }
+      ]
+    },
+    {
+      "cik": "0000320187",
+      "stmt": "cf",
+      "report_date": "2026-05-31",
+      "rows": 36,
+      "target_ok": 34,
+      "exact": 34,
+      "wrong_target": 2,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 94.44,
+      "exact_acc_pct": 94.44,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.13,
+        "convert_time": 0.1,
+        "map_s": 65.86,
+        "total_s": 67.09
+      },
+      "discrepancies": [
+        {
+          "order": 17,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Maturities of short-term investments"
+        },
+        {
+          "order": 18,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Sales of short-term investments"
+        }
+      ]
+    },
+    {
+      "cik": "0000320187",
+      "stmt": "is",
+      "report_date": "2026-05-31",
+      "rows": 18,
+      "target_ok": 16,
+      "exact": 16,
+      "wrong_target": 2,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 88.89,
+      "exact_acc_pct": 88.89,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.08,
+        "convert_time": 0.09,
+        "map_s": 44.16,
+        "total_s": 45.33
+      },
+      "discrepancies": [
+        {
+          "order": 7,
+          "kind": "wrong_target",
+          "golden": "is.s_g_a",
+          "model": null,
+          "label": "Total selling and administrative expense"
+        },
+        {
+          "order": 8,
+          "kind": "wrong_target",
+          "golden": "is.interest_expense",
+          "model": null,
+          "label": "Interest (income) expense, net"
+        }
+      ]
+    },
+    {
+      "cik": "0000732717",
+      "stmt": "bs",
+      "report_date": "2025-12-31",
+      "rows": 47,
+      "target_ok": 44,
+      "exact": 42,
+      "wrong_target": 3,
+      "wrong_transform": 2,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 93.62,
+      "exact_acc_pct": 89.36,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.21,
+        "convert_time": 0.11,
+        "map_s": 78.52,
+        "total_s": 79.83
+      },
+      "discrepancies": [
+        {
+          "order": 4,
+          "kind": "wrong_target",
+          "golden": "current_assets.other_current_asset",
+          "model": "current_assets.inv_total",
+          "label": "Inventories"
+        },
+        {
+          "order": 17,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Accounts payable and accrued liabilities"
+        },
+        {
+          "order": 29,
+          "kind": "wrong_target",
+          "golden": "equity.noncontrolling_interests",
+          "model": null,
+          "label": "Redeemable Noncontrolling Interest"
+        },
+        {
+          "order": 32,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Additional paid-in capital"
+        },
+        {
+          "order": 34,
+          "kind": "wrong_target",
+          "golden": "equity.share_capital",
+          "model": null,
+          "label": "Treasury stock (583,246,242 at December 31, 2025 and 444,853,148 at December 31, 2024, at cost)"
+        }
+      ]
+    },
+    {
+      "cik": "0000732717",
+      "stmt": "cf",
+      "report_date": "2025-12-31",
+      "rows": 48,
+      "target_ok": 45,
+      "exact": 43,
+      "wrong_target": 3,
+      "wrong_transform": 2,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 93.75,
+      "exact_acc_pct": 89.58,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.3,
+        "convert_time": 0.12,
+        "map_s": 81.18,
+        "total_s": 82.59
+      },
+      "discrepancies": [
+        {
+          "order": 14,
+          "kind": "wrong_transform",
+          "golden": "renamed",
+          "model": "reclassified",
+          "label": "Inventories, prepaid and other current assets"
+        },
+        {
+          "order": 15,
+          "kind": "wrong_transform",
+          "golden": "renamed",
+          "model": "reclassified",
+          "label": "Accounts payable and other accrued liabilities"
+        },
+        {
+          "order": 25,
+          "kind": "wrong_target",
+          "golden": "cfi.other_cfi",
+          "model": "cfi.proceeds_invest",
+          "label": "Distributions from DIRECTV in excess of cumulative equity in earnings"
+        },
+        {
+          "order": 31,
+          "kind": "wrong_target",
+          "golden": "cff.debt_issuance",
+          "model": "cff.other_cff",
+          "label": "Issuance of other short-term borrowings"
+        },
+        {
+          "order": 32,
+          "kind": "wrong_target",
+          "golden": "cff.debt_repayment",
+          "model": "cff.other_cff",
+          "label": "Repayment of other short-term borrowings"
+        }
+      ]
+    },
+    {
+      "cik": "0000732717",
+      "stmt": "is",
+      "report_date": "2025-12-31",
+      "rows": 32,
+      "target_ok": 32,
+      "exact": 32,
+      "wrong_target": 0,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 100.0,
+      "clean": true,
+      "timings": {
+        "ingest_time": 1.37,
+        "convert_time": 0.11,
+        "map_s": 59.61,
+        "total_s": 61.09
+      },
+      "discrepancies": []
+    },
+    {
+      "cik": "0000855658",
+      "stmt": "bs",
+      "report_date": "2026-01-03",
+      "rows": 30,
+      "target_ok": 30,
+      "exact": 29,
+      "wrong_target": 0,
+      "wrong_transform": 1,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 96.67,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.1,
+        "convert_time": 0.1,
+        "map_s": 58.31,
+        "total_s": 59.51
+      },
+      "discrepancies": [
+        {
+          "order": 26,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Additional paid-in capital"
+        }
+      ]
+    },
+    {
+      "cik": "0000855658",
+      "stmt": "cf",
+      "report_date": "2026-01-03",
+      "rows": 40,
+      "target_ok": 40,
+      "exact": 40,
+      "wrong_target": 0,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 100.0,
+      "clean": true,
+      "timings": {
+        "ingest_time": 0.98,
+        "convert_time": 0.1,
+        "map_s": 70.47,
+        "total_s": 71.55
+      },
+      "discrepancies": []
+    },
+    {
+      "cik": "0000855658",
+      "stmt": "is",
+      "report_date": "2026-01-03",
+      "rows": 22,
+      "target_ok": 21,
+      "exact": 21,
+      "wrong_target": 1,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 95.45,
+      "exact_acc_pct": 95.45,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.03,
+        "convert_time": 0.09,
+        "map_s": 48.89,
+        "total_s": 50.02
+      },
+      "discrepancies": [
+        {
+          "order": 12,
+          "kind": "wrong_target",
+          "golden": null,
+          "model": "is.interest_expense",
+          "label": "Interest income (expense), net"
+        }
+      ]
+    },
+    {
+      "cik": "0000936468",
+      "stmt": "bs",
+      "report_date": "2025-12-31",
+      "rows": 32,
+      "target_ok": 32,
+      "exact": 31,
+      "wrong_target": 0,
+      "wrong_transform": 1,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 96.88,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.05,
+        "convert_time": 0.1,
+        "map_s": 60.76,
+        "total_s": 61.91
+      },
+      "discrepancies": [
+        {
+          "order": 28,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Additional paid-in capital"
+        }
+      ]
+    },
+    {
+      "cik": "0000936468",
+      "stmt": "cf",
+      "report_date": "2025-12-31",
+      "rows": 33,
+      "target_ok": 33,
+      "exact": 33,
+      "wrong_target": 0,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 100.0,
+      "clean": true,
+      "timings": {
+        "ingest_time": 1.05,
+        "convert_time": 0.09,
+        "map_s": 62.31,
+        "total_s": 63.45
+      },
+      "discrepancies": []
+    },
+    {
+      "cik": "0000936468",
+      "stmt": "is",
+      "report_date": "2025-12-31",
+      "rows": 28,
+      "target_ok": 25,
+      "exact": 25,
+      "wrong_target": 3,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 89.29,
+      "exact_acc_pct": 89.29,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.04,
+        "convert_time": 0.11,
+        "map_s": 55.02,
+        "total_s": 56.17
+      },
+      "discrepancies": [
+        {
+          "order": 4,
+          "kind": "wrong_target",
+          "golden": "is.cost_of_revenue",
+          "model": "is.other_op_income_expenses",
+          "label": "Impairment and other charges"
+        },
+        {
+          "order": 5,
+          "kind": "wrong_target",
+          "golden": "is.cost_of_revenue",
+          "model": "is.other_op_income_expenses",
+          "label": "Other unallocated, net"
+        },
+        {
+          "order": 6,
+          "kind": "wrong_target",
+          "golden": null,
+          "model": "is.cost_of_revenue",
+          "label": "Total operating costs and expenses"
+        }
+      ]
+    },
+    {
+      "cik": "0000940942",
+      "stmt": "bs",
+      "report_date": "2024-12-31",
+      "rows": 47,
+      "target_ok": 43,
+      "exact": 43,
+      "wrong_target": 4,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 91.49,
+      "exact_acc_pct": 91.49,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.0,
+        "convert_time": 0.12,
+        "map_s": 79.31,
+        "total_s": 80.43
+      },
+      "discrepancies": [
+        {
+          "order": 5,
+          "kind": "wrong_target",
+          "golden": "current_assets.a_r",
+          "model": "current_assets.other_current_asset",
+          "label": "Accounts receivable other"
+        },
+        {
+          "order": 19,
+          "kind": "wrong_target",
+          "golden": "current_liab.a_p",
+          "model": "current_liab.other_current_liab",
+          "label": "Accounts payable other"
+        },
+        {
+          "order": 38,
+          "kind": "wrong_target",
+          "golden": "equity.total_equity",
+          "model": null,
+          "label": "Total Hub Group, Inc. equity"
+        },
+        {
+          "order": 40,
+          "kind": "wrong_target",
+          "golden": null,
+          "model": "equity.total_equity",
+          "label": "TOTAL STOCKHOLDERS' EQUITY"
+        }
+      ]
+    },
+    {
+      "cik": "0000940942",
+      "stmt": "cf",
+      "report_date": "2024-12-31",
+      "rows": 40,
+      "target_ok": 40,
+      "exact": 40,
+      "wrong_target": 0,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 100.0,
+      "clean": true,
+      "timings": {
+        "ingest_time": 1.29,
+        "convert_time": 0.1,
+        "map_s": 70.54,
+        "total_s": 71.92
+      },
+      "discrepancies": []
+    },
+    {
+      "cik": "0000940942",
+      "stmt": "is",
+      "report_date": "2024-12-31",
+      "rows": 26,
+      "target_ok": 26,
+      "exact": 26,
+      "wrong_target": 0,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 100.0,
+      "clean": true,
+      "timings": {
+        "ingest_time": 1.28,
+        "convert_time": 0.1,
+        "map_s": 53.52,
+        "total_s": 54.9
+      },
+      "discrepancies": []
+    },
+    {
+      "cik": "0001045609",
+      "stmt": "bs",
+      "report_date": "2025-12-31",
+      "rows": 57,
+      "target_ok": 57,
+      "exact": 54,
+      "wrong_target": 0,
+      "wrong_transform": 3,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 94.74,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.91,
+        "convert_time": 0.12,
+        "map_s": 86.99,
+        "total_s": 89.02
+      },
+      "discrepancies": [
+        {
+          "order": 4,
+          "kind": "wrong_transform",
+          "golden": "renamed",
+          "model": "reclassified",
+          "label": "Net investments in real estate properties"
+        },
+        {
+          "order": 9,
+          "kind": "wrong_transform",
+          "golden": "renamed",
+          "model": "reclassified",
+          "label": "Other assets"
+        },
+        {
+          "order": 13,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Accounts payable and accrued expenses"
+        }
+      ]
+    },
+    {
+      "cik": "0001045609",
+      "stmt": "cf",
+      "clean": false,
+      "error": "RuntimeError: map 0001045609/cf failed:\nTraceback (most recent call last):\n  File \"/code/fin-auto-dcf/src/llm/map.py\", line 898, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/code/fin-auto-dcf/src/llm/map.py\", line 886, in main\n    map_statement(\n  File \"/code/fin-auto-dcf/src/llm/map.py\", line 780, in map_statement\n    decisions = parse_response(body)\n                ^^^^^^^^^^^^^^^^^^^^\n  File \"/code/fin-auto-dcf/src/llm/map.py\", line 422, in parse_response\n    raise RuntimeError(\nRuntimeError: incomplete generation: done=True done_reason='length'\n"
+    },
+    {
+      "cik": "0001045609",
+      "stmt": "is",
+      "clean": false,
+      "error": "RuntimeError: map 0001045609/is failed:\nTraceback (most recent call last):\n  File \"/code/fin-auto-dcf/src/llm/map.py\", line 898, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/code/fin-auto-dcf/src/llm/map.py\", line 886, in main\n    map_statement(\n  File \"/code/fin-auto-dcf/src/llm/map.py\", line 780, in map_statement\n    decisions = parse_response(body)\n                ^^^^^^^^^^^^^^^^^^^^\n  File \"/code/fin-auto-dcf/src/llm/map.py\", line 422, in parse_response\n    raise RuntimeError(\nRuntimeError: incomplete generation: done=True done_reason='length'\n"
+    },
+    {
+      "cik": "0001045810",
+      "stmt": "bs",
+      "report_date": "2026-01-25",
+      "rows": 33,
+      "target_ok": 33,
+      "exact": 32,
+      "wrong_target": 0,
+      "wrong_transform": 1,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 96.97,
+      "clean": false,
+      "timings": {
+        "ingest_time": 0.84,
+        "convert_time": 0.11,
+        "map_s": 62.2,
+        "total_s": 63.15
+      },
+      "discrepancies": [
+        {
+          "order": 29,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Additional paid-in capital"
+        }
+      ]
+    },
+    {
+      "cik": "0001045810",
+      "stmt": "cf",
+      "report_date": "2026-01-25",
+      "rows": 41,
+      "target_ok": 38,
+      "exact": 38,
+      "wrong_target": 3,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 92.68,
+      "exact_acc_pct": 92.68,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.29,
+        "convert_time": 0.1,
+        "map_s": 72.97,
+        "total_s": 74.36
+      },
+      "discrepancies": [
+        {
+          "order": 18,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Proceeds from sales of marketable securities"
+        },
+        {
+          "order": 19,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Proceeds from maturities of marketable securities"
+        },
+        {
+          "order": 20,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Proceeds from sales of non-marketable equity securities"
+        }
+      ]
+    },
+    {
+      "cik": "0001045810",
+      "stmt": "is",
+      "report_date": "2026-01-25",
+      "rows": 22,
+      "target_ok": 22,
+      "exact": 22,
+      "wrong_target": 0,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 100.0,
+      "clean": true,
+      "timings": {
+        "ingest_time": 0.98,
+        "convert_time": 0.11,
+        "map_s": 48.31,
+        "total_s": 49.41
+      },
+      "discrepancies": []
+    },
+    {
+      "cik": "0001108524",
+      "stmt": "bs",
+      "report_date": "2026-01-31",
+      "rows": 35,
+      "target_ok": 35,
+      "exact": 32,
+      "wrong_target": 0,
+      "wrong_transform": 3,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 91.43,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.05,
+        "convert_time": 0.1,
+        "map_s": 65.6,
+        "total_s": 66.75
+      },
+      "discrepancies": [
+        {
+          "order": 14,
+          "kind": "wrong_transform",
+          "golden": "renamed",
+          "model": "reclassified",
+          "label": "Deferred tax assets and other assets, net"
+        },
+        {
+          "order": 17,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Accounts payable, accrued expenses and other liabilities"
+        },
+        {
+          "order": 31,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Additional paid-in capital"
+        }
+      ]
+    },
+    {
+      "cik": "0001108524",
+      "stmt": "cf",
+      "report_date": "2026-01-31",
+      "rows": 40,
+      "target_ok": 37,
+      "exact": 37,
+      "wrong_target": 3,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 92.5,
+      "exact_acc_pct": 92.5,
+      "clean": false,
+      "timings": {
+        "ingest_time": 0.95,
+        "convert_time": 0.11,
+        "map_s": 71.28,
+        "total_s": 72.34
+      },
+      "discrepancies": [
+        {
+          "order": 19,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Sales of strategic investments"
+        },
+        {
+          "order": 21,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Sales of marketable securities"
+        },
+        {
+          "order": 22,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Maturities of marketable securities"
+        }
+      ]
+    },
+    {
+      "cik": "0001108524",
+      "stmt": "is",
+      "report_date": "2026-01-31",
+      "rows": 31,
+      "target_ok": 31,
+      "exact": 31,
+      "wrong_target": 0,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 100.0,
+      "clean": true,
+      "timings": {
+        "ingest_time": 2.02,
+        "convert_time": 0.12,
+        "map_s": 59.01,
+        "total_s": 61.15
+      },
+      "discrepancies": []
+    },
+    {
+      "cik": "0001341766",
+      "stmt": "bs",
+      "report_date": "2025-12-31",
+      "rows": 49,
+      "target_ok": 46,
+      "exact": 45,
+      "wrong_target": 3,
+      "wrong_transform": 1,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 93.88,
+      "exact_acc_pct": 91.84,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.19,
+        "convert_time": 0.11,
+        "map_s": 81.62,
+        "total_s": 82.92
+      },
+      "discrepancies": [
+        {
+          "order": 19,
+          "kind": "wrong_target",
+          "golden": "current_liab.accrued_liab",
+          "model": "current_liab.other_current_liab",
+          "label": "Accrued distributor termination fees"
+        },
+        {
+          "order": 20,
+          "kind": "wrong_target",
+          "golden": "current_liab.accrued_liab",
+          "model": "current_liab.other_current_liab",
+          "label": "Accrued promotional allowance"
+        },
+        {
+          "order": 33,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Additional paid-in capital"
+        },
+        {
+          "order": 40,
+          "kind": "wrong_target",
+          "golden": "equity.share_capital",
+          "model": null,
+          "label": "Series A convertible preferred stock, $0.001 par value per share, 1,467 shares issued and outstanding as of December 31, 2025 and December 31, 2024 and Series B convertible preferred stock, $0.001 par value per share, 390 shares and 0 shares issued and outstanding as of December 31, 2025 and December 31, 2024"
+        }
+      ]
+    },
+    {
+      "cik": "0001341766",
+      "stmt": "cf",
+      "clean": false,
+      "error": "RuntimeError: map 0001341766/cf failed:\nTraceback (most recent call last):\n  File \"/code/fin-auto-dcf/src/llm/map.py\", line 898, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/code/fin-auto-dcf/src/llm/map.py\", line 886, in main\n    map_statement(\n  File \"/code/fin-auto-dcf/src/llm/map.py\", line 780, in map_statement\n    decisions = parse_response(body)\n                ^^^^^^^^^^^^^^^^^^^^\n  File \"/code/fin-auto-dcf/src/llm/map.py\", line 422, in parse_response\n    raise RuntimeError(\nRuntimeError: incomplete generation: done=True done_reason='length'\n"
+    },
+    {
+      "cik": "0001341766",
+      "stmt": "is",
+      "report_date": "2025-12-31",
+      "rows": 27,
+      "target_ok": 24,
+      "exact": 24,
+      "wrong_target": 3,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 88.89,
+      "exact_acc_pct": 88.89,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.08,
+        "convert_time": 0.11,
+        "map_s": 54.28,
+        "total_s": 55.47
+      },
+      "discrepancies": [
+        {
+          "order": 16,
+          "kind": "wrong_target",
+          "golden": "is.other_after_tax",
+          "model": null,
+          "label": "Dividends on convertible preferred stock"
+        },
+        {
+          "order": 17,
+          "kind": "wrong_target",
+          "golden": "is.other_after_tax",
+          "model": null,
+          "label": "Income allocated to participating preferred stock"
+        },
+        {
+          "order": 18,
+          "kind": "wrong_target",
+          "golden": "is.net_consolidated_income",
+          "model": null,
+          "label": "Net income attributable to common stockholders"
+        }
+      ]
+    },
+    {
+      "cik": "0001551182",
+      "stmt": "bs",
+      "report_date": "2025-12-31",
+      "rows": 45,
+      "target_ok": 45,
+      "exact": 42,
+      "wrong_target": 0,
+      "wrong_transform": 3,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 93.33,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.07,
+        "convert_time": 0.11,
+        "map_s": 76.37,
+        "total_s": 77.56
+      },
+      "discrepancies": [
+        {
+          "order": 6,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Prepaid expenses and other current assets"
+        },
+        {
+          "order": 23,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Current portion of long-term debt"
+        },
+        {
+          "order": 38,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Capital in excess of par value"
+        }
+      ]
+    },
+    {
+      "cik": "0001551182",
+      "stmt": "cf",
+      "report_date": "2025-12-31",
+      "rows": 44,
+      "target_ok": 42,
+      "exact": 41,
+      "wrong_target": 2,
+      "wrong_transform": 1,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 95.45,
+      "exact_acc_pct": 93.18,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.19,
+        "convert_time": 0.11,
+        "map_s": 76.89,
+        "total_s": 78.19
+      },
+      "discrepancies": [
+        {
+          "order": 12,
+          "kind": "wrong_target",
+          "golden": "cfo.nwc_a_r",
+          "model": "cfo.nwc_other",
+          "label": "Unbilled receivables"
+        },
+        {
+          "order": 26,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Return of investment from associate companies"
+        },
+        {
+          "order": 36,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Exercise of employee stock options"
+        }
+      ]
+    },
+    {
+      "cik": "0001551182",
+      "stmt": "is",
+      "report_date": "2025-12-31",
+      "rows": 19,
+      "target_ok": 19,
+      "exact": 19,
+      "wrong_target": 0,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 100.0,
+      "clean": true,
+      "timings": {
+        "ingest_time": 1.35,
+        "convert_time": 0.1,
+        "map_s": 45.56,
+        "total_s": 47.02
+      },
+      "discrepancies": []
+    },
+    {
+      "cik": "0001652044",
+      "stmt": "bs",
+      "report_date": "2025-12-31",
+      "rows": 34,
+      "target_ok": 34,
+      "exact": 33,
+      "wrong_target": 0,
+      "wrong_transform": 1,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 97.06,
+      "clean": false,
+      "timings": {
+        "ingest_time": 0.99,
+        "convert_time": 0.1,
+        "map_s": 64.02,
+        "total_s": 65.12
+      },
+      "discrepancies": [
+        {
+          "order": 18,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Accrued expenses and other current liabilities"
+        }
+      ]
+    },
+    {
+      "cik": "0001652044",
+      "stmt": "cf",
+      "report_date": "2025-12-31",
+      "rows": 40,
+      "target_ok": 38,
+      "exact": 38,
+      "wrong_target": 2,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 95.0,
+      "exact_acc_pct": 95.0,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.05,
+        "convert_time": 0.1,
+        "map_s": 71.6,
+        "total_s": 72.75
+      },
+      "discrepancies": [
+        {
+          "order": 21,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Maturities and sales of marketable securities"
+        },
+        {
+          "order": 23,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Maturities and sales of non-marketable securities"
+        }
+      ]
+    },
+    {
+      "cik": "0001652044",
+      "stmt": "is",
+      "report_date": "2025-12-31",
+      "rows": 15,
+      "target_ok": 15,
+      "exact": 13,
+      "wrong_target": 0,
+      "wrong_transform": 2,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 86.67,
+      "clean": false,
+      "timings": {
+        "ingest_time": 0.98,
+        "convert_time": 0.09,
+        "map_s": 40.71,
+        "total_s": 41.78
+      },
+      "discrepancies": [
+        {
+          "order": 6,
+          "kind": "wrong_transform",
+          "golden": "renamed",
+          "model": "reclassified",
+          "label": "Sales and marketing"
+        },
+        {
+          "order": 7,
+          "kind": "wrong_transform",
+          "golden": "renamed",
+          "model": "reclassified",
+          "label": "General and administrative"
+        }
+      ]
+    },
+    {
+      "cik": "0001730168",
+      "stmt": "bs",
+      "report_date": "2026-11-01",
+      "rows": 31,
+      "target_ok": 31,
+      "exact": 31,
+      "wrong_target": 0,
+      "wrong_transform": 0,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 100.0,
+      "exact_acc_pct": 100.0,
+      "clean": true,
+      "timings": {
+        "ingest_time": 1.12,
+        "convert_time": 0.11,
+        "map_s": 59.36,
+        "total_s": 60.59
+      },
+      "discrepancies": []
+    },
+    {
+      "cik": "0001730168",
+      "stmt": "cf",
+      "report_date": "2026-11-01",
+      "rows": 41,
+      "target_ok": 39,
+      "exact": 38,
+      "wrong_target": 2,
+      "wrong_transform": 1,
+      "missing_in_model": 0,
+      "extra_in_model": 0,
+      "target_acc_pct": 95.12,
+      "exact_acc_pct": 92.68,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.16,
+        "convert_time": 0.1,
+        "map_s": 72.51,
+        "total_s": 73.77
+      },
+      "discrepancies": [
+        {
+          "order": 16,
+          "kind": "wrong_transform",
+          "golden": "renamed",
+          "model": "reclassified",
+          "label": "Other current assets and current liabilities"
+        },
+        {
+          "order": 24,
+          "kind": "wrong_target",
+          "golden": "cfi.proceedes_invest",
+          "model": "cfi.proceeds_invest",
+          "label": "Sales of investments"
+        },
+        {
+          "order": 32,
+          "kind": "wrong_target",
+          "golden": "cff.other_cff",
+          "model": "cff.share_repurchases",
+          "label": "Shares repurchased for tax withholdings on vesting of equity awards"
+        }
+      ]
+    },
+    {
+      "cik": "0001730168",
+      "stmt": "is",
+      "report_date": "2026-11-01",
+      "rows": 35,
+      "target_ok": 24,
+      "exact": 21,
+      "wrong_target": 11,
+      "wrong_transform": 3,
+      "missing_in_model": 0,
+      "extra_in_model": 4,
+      "target_acc_pct": 68.57,
+      "exact_acc_pct": 60.0,
+      "clean": false,
+      "timings": {
+        "ingest_time": 1.23,
+        "convert_time": 0.12,
+        "map_s": 68.14,
+        "total_s": 69.49
+      },
+      "discrepancies": [
+        {
+          "order": 4,
+          "kind": "wrong_target",
+          "golden": null,
+          "model": "is.cost_of_revenue",
+          "label": "Cost of products sold"
+        },
+        {
+          "order": 5,
+          "kind": "wrong_target",
+          "golden": null,
+          "model": "is.cost_of_revenue",
+          "label": "Cost of subscriptions and services"
+        },
+        {
+          "order": 6,
+          "kind": "wrong_target",
+          "golden": null,
+          "model": "is.cost_of_revenue",
+          "label": "Amortization of acquisition-related intangible assets"
+        },
+        {
+          "order": 7,
+          "kind": "wrong_target",
+          "golden": null,
+          "model": "is.cost_of_revenue",
+          "label": "Restructuring charges"
+        },
+        {
+          "order": 8,
+          "kind": "wrong_transform",
+          "golden": "renamed",
+          "model": "subtotal",
+          "label": "Total cost of revenue"
+        },
+        {
+          "order": 12,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Amortization of acquisition-related intangible assets"
+        },
+        {
+          "order": 13,
+          "kind": "wrong_transform",
+          "golden": "reclassified",
+          "model": "renamed",
+          "label": "Restructuring and other charges"
+        },
+        {
+          "order": 24,
+          "kind": "wrong_target",
+          "golden": "is.basic_eps",
+          "model": null,
+          "label": "Net income per share"
+        },
+        {
+          "order": 26,
+          "kind": "wrong_target",
+          "golden": "is.dilutes_eps",
+          "model": "is.basic_eps",
+          "label": "Net income per share"
+        },
+        {
+          "order": 28,
+          "kind": "wrong_target",
+          "golden": "is.basic_shares",
+          "model": null,
+          "label": "Basic"
+        },
+        {
+          "order": 29,
+          "kind": "wrong_target",
+          "golden": "is.diluted_shares",
+          "model": null,
+          "label": "Diluted"
+        },
+        {
+          "order": 30,
+          "kind": "wrong_target",
+          "golden": null,
+          "model": "is.dilutes_eps",
+          "label": "Products"
+        },
+        {
+          "order": 32,
+          "kind": "wrong_target",
+          "golden": null,
+          "model": "is.basic_shares",
+          "label": "Total net revenue"
+        },
+        {
+          "order": 33,
+          "kind": "wrong_target",
+          "golden": null,
+          "model": "is.diluted_shares",
+          "label": "Subscriptions and services"
+        },
+        {
+          "order": 36,
+          "kind": "extra_in_model",
+          "golden": null,
+          "model": null,
+          "label": "Total net revenue"
+        },
+        {
+          "order": 37,
+          "kind": "extra_in_model",
+          "golden": null,
+          "model": null,
+          "label": "Subscriptions and services"
+        },
+        {
+          "order": 38,
+          "kind": "extra_in_model",
+          "golden": null,
+          "model": null,
+          "label": "Income Statements, Captions [Line Items]"
+        },
+        {
+          "order": 39,
+          "kind": "extra_in_model",
+          "golden": null,
+          "model": null,
+          "label": "Total net revenue"
+        }
+      ]
+    }
+  ]
+}
